@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kolb Öğrenme Stilleri Envanteri</title>
+<style>
+:root{
+  --bg:#f5f6fa;--paper:#fff;--text:#111827;--muted:#6b7280;--line:#e5e7eb;
+  --soft:#f3f4f6;--dark:#111827;--warn:#9a3412;--warnbg:#fff7ed;--warnline:#fed7aa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Times New Roman",Times,serif;line-height:1.34}
+.wrap{max-width:1280px;margin:0 auto;padding:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+.paper,.side{background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.paper{padding:38px 52px;border-radius:4px}
+.side{position:sticky;top:14px;border-radius:16px;padding:16px;font-family:Arial,Helvetica,sans-serif}
+.paper-title{text-align:center;margin-bottom:28px}
+.paper-title .small{font-weight:bold;font-size:16px;margin-bottom:8px}
+h1{font-size:20px;margin:0 0 24px;text-align:center;letter-spacing:.02em}
+.explanation{font-style:italic;font-weight:bold;font-size:15px;text-align:left;margin:0 auto 26px;max-width:760px}
+.example{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;max-width:620px;margin:0 0 28px}
+.example-title{font-weight:bold;margin-bottom:4px}
+.example-line{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:5px 0;align-items:center}
+.fakebox{width:20px;height:20px;border:1px solid #111;display:flex;align-items:center;justify-content:center;font-family:Arial,Helvetica,sans-serif;font-size:14px}
+.block{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;margin:20px 0}
+.stem{font-weight:bold;font-size:16px}
+.stem .num{display:inline-block;min-width:22px}
+.option{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;margin:7px 0;align-items:start}
+.rank{
+  width:22px;height:22px;border:1px solid #111;text-align:center;font-family:Arial,Helvetica,sans-serif;
+  font-size:15px;line-height:20px;padding:0;border-radius:0;background:#fff
+}
+.rank::-webkit-outer-spin-button,.rank::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.statement{font-size:16px;min-width:0;overflow-wrap:anywhere}
+.side h2{margin:0 0 10px;font-size:18px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+button{border:0;border-radius:10px;padding:11px 12px;font-weight:700;cursor:pointer;background:var(--dark);color:white;font-size:14px}
+button.secondary{background:white;color:var(--dark);border:1px solid var(--line)}
+.progress{font-size:13px;color:var(--muted);margin:8px 0 12px}
+#warning{display:none;margin:8px 0 12px;padding:10px;border-radius:10px;background:var(--warnbg);border:1px solid var(--warnline);color:var(--warn);font-weight:700;font-size:13px}
+#placeholder{color:var(--muted);font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}
+#results{display:none}
+.result-name{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:12px 0;padding:14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);text-align:center}
+.definition{margin:10px 0 0;padding:0 0 0 18px;font-size:13.5px;line-height:1.45}
+.definition li{margin:5px 0}
+canvas{width:100%;height:310px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px}
+.print-btn{width:100%;margin-top:10px}
+.invalid{background:#fff7ed}
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static}
+  .paper{padding:28px 22px}
+  .block,.example{grid-template-columns:1fr}
+}
+@media print{
+  body{background:white}
+  .side .actions,#warning,#placeholder,.print-btn{display:none!important}
+  .layout{display:block}
+  .side{position:static;box-shadow:none;border:0}
+  .paper{box-shadow:none;border:0}
+  #results{display:block!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="layout">
+    <main class="paper">
+      <div class="paper-title">
+        <div class="small">BÖLÜM II</div>
+        <h1>ÖĞRENME STİLLERİ ENVANTERİ</h1>
+      </div>
+
+      <p class="explanation">
+        Açıklama: Aşağıdaki öğrenme stilleri envanterinde her birinde dörder cümle bulunan on iki tane durum verilmektedir.
+        Envanterde her durum için seçebileceğiniz “en uygun olan 4, ikinci uygun olan 3, üçüncü uygun olan 2,
+        en az uygun olan 1” biçiminde bir derecelendirme ölçeği bulunmaktadır. Cümleleri dikkatle okuduktan sonra
+        her durum için size uygun olan rakamı cümlenin başında bulunan kutucuğa yazınız. Lütfen her rakamı sadece bir kez kullanınız.
+      </p>
+
+      <div class="example-title">Örnek:</div>
+      <div class="example">
+        <div class="stem">Öğrenirken</div>
+        <div>
+          <div class="example-line"><span class="fakebox">4</span><span>mutluyum.</span></div>
+          <div class="example-line"><span class="fakebox">2</span><span>hızlıyım.</span></div>
+          <div class="example-line"><span class="fakebox">3</span><span>mantıklıyım.</span></div>
+          <div class="example-line"><span class="fakebox">1</span><span>dikkatliyim.</span></div>
+        </div>
+      </div>
+
+      <form id="kolbForm"><div id="items"></div></form>
+    </main>
+
+    <aside class="side">
+      <h2>Sonuç</h2>
+      <div class="actions">
+        <button type="button" onclick="calculateScores()">Sonucu Göster</button>
+        <button type="button" class="secondary" onclick="resetForm()">Temizle</button>
+      </div>
+      <div class="progress" id="progress">0 / 12 durum tamamlandı.</div>
+      <div id="warning">Her durumda 1, 2, 3 ve 4 rakamlarını birer kez kullanınız.</div>
+      <div id="placeholder">Öğrenme stiliniz burada görünecek.</div>
+
+      <section id="results">
+        <div class="result-name" id="styleResult"></div>
+        <ul class="definition" id="styleDefinition"></ul>
+        <canvas id="kolbChart" width="360" height="310"></canvas>
+        <button class="print-btn" type="button" onclick="window.print()">Yazdır / PDF Kaydet</button>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+const sections = [{"stem": "Öğrenirken", "opts": ["duygularımı gözönüne almaktan hoşlanırım.", "izlemekten ve dinlemekten hoşlanırım.", "fikirler üzerinde düşünmekten hoşlanırım.", "bir şeyler yapmaktan hoşlanırım."]}, {"stem": "En iyi", "opts": ["duygularıma ve önsezilerime güvendiğimde öğrenirim.", "dikkatlice dinlediğim ve izlediğimde öğrenirim.", "mantıksal düşünmeyi temel aldığımda öğrenirim.", "bir şeyler elde etmek için çok çalıştığımda öğrenirim."]}, {"stem": "Öğrenirken", "opts": ["güçlü duygu ve tepkilerle dolu olurum.", "sessiz ve çekingen olurum.", "sonuçları bulmaya yönelirim.", "yapılanlardan sorumlu olurum."]}, {"stem": "", "opts": ["Duygularımla öğrenirim.", "İzleyerek öğrenirim.", "Düşünerek öğrenirim.", "Yaparak öğrenirim."]}, {"stem": "Öğrenirken", "opts": ["yeni deneyimlere açık olurum.", "konunun her yönüne bakarım.", "analiz etmekten ve onları parçalara ayırmaktan hoşlanırım.", "denemekten hoşlanırım."]}, {"stem": "Öğrenirken", "opts": ["sezgisel biriyim.", "gözleyen biriyim.", "mantıklı biriyim.", "hareketli biriyim."]}, {"stem": "En iyi", "opts": ["kişisel ilişkilerden öğrenirim.", "gözlemlerden öğrenirim.", "akılcı kuramlardan öğrenirim.", "uygulama ve denemelerden öğrenirim."]}, {"stem": "Öğrenirken", "opts": ["kişisel olarak o işin bir parçası olurum.", "işleri yapmak için acele etmem.", "kuram ve fikirlerden hoşlanırım.", "çalışmamdaki sonuçları görmekten hoşlanırım."]}, {"stem": "En iyi", "opts": ["duygularıma dayandığım zaman öğrenirim.", "gözlemlerime dayandığım zaman öğrenirim.", "fikirlerime dayandığım zaman öğrenirim.", "öğrendiklerimi uyguladığım zaman öğrenirim."]}, {"stem": "Öğrenirken", "opts": ["kabul eden biriyim.", "çekingen biriyim.", "akılcı biriyim.", "sorumlu biriyim."]}, {"stem": "Öğrenirken", "opts": ["katılırım.", "gözlemekten hoşlanırım.", "değerlendiririm.", "aktif olmaktan hoşlanırım."]}, {"stem": "En iyi", "opts": ["alıcı ve açık fikirli olduğum zaman öğrenirim.", "dikkatli olduğum zaman öğrenirim.", "fikirleri analiz ettiğim zaman öğrenirim.", "pratik olduğum zaman öğrenirim."]}];
+const styleDescriptions = {"Özümleyici": ["Soyut düşünme", "Tümevarımsal yolla anlama", "İyi sentezleme", "Kuram geliştirmekten hoşlanma", "Anlamaya değer verme", "Çoklu bakış açısı üretme", "Analitik, mantıklı ve düzenli olma", "İyi düzenleme", "Sayılar ve tasarımlarla çalışmaktan hoşlanma", "Bilgiyi uygulamaya geçmeden önce ayrıntılı değerlendirme"], "Uyum Sağlayıcı": ["Eylem yönelimli olma", "Sezgisel güce sahip ve meraklı olma", "Hedef belirleme", "Fırsat arama", "Koşullara uyma ve esnek olma", "Risk alma", "Açık görüşlü olma", "İyi kılavuzluk yapma ve sosyal olma", "İyi düzenleme", "Somut düşünme", "Uygulama içinde öğrenmeye yatkın olma"], "Ayırt edici": ["İyi özetleme", "İyi sentezleme", "Empati kurma becerisi", "Yaratıcılık", "Sezgisel düşünme gücü", "Esneklik", "Sosyal olma", "Anlamaya değer verme", "Buluştan hoşlanma", "Düşünce üretme", "Farklı bakış açılarını birlikte değerlendirme"], "Dönüştürücü": ["İyi sorun çözme ve karar verme", "Yararcı, akılcı, sistematik ve örgütlü düşünme", "İyi kılavuzluk yapma ve odaklaşma", "Tümevarımsal yolla sonuca varma", "İyi ayırt etme", "Görev almaktan hoşlanma", "Teknik konulardan hoşlanma", "Geniş düşünme", "Deneyimden hoşlanma", "Kuramı uygulamaya aktarma"]};
+
+function escapeHTML(str){
+  return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+
+function renderItems(){
+  const root=document.getElementById("items");
+  root.innerHTML="";
+  sections.forEach((sec,i)=>{
+    const block=document.createElement("div");
+    block.className="block";
+    block.id="block"+i;
+
+    const stem=document.createElement("div");
+    stem.className="stem";
+    stem.innerHTML='<span class="num">'+(i+1)+'.</span> '+escapeHTML(sec.stem);
+    block.appendChild(stem);
+
+    const options=document.createElement("div");
+    sec.opts.forEach((text,j)=>{
+      const row=document.createElement("div");
+      row.className="option";
+      const input=document.createElement("input");
+      input.className="rank";
+      input.type="number";
+      input.min="1";
+      input.max="4";
+      input.name="s"+i+"o"+j;
+      input.inputMode="numeric";
+      input.addEventListener("input", function(){
+        if(this.value.length>1) this.value=this.value.slice(0,1);
+        if(this.value && !["1","2","3","4"].includes(this.value)) this.value="";
+        updateProgress();
+      });
+      const statement=document.createElement("div");
+      statement.className="statement";
+      statement.textContent=text;
+      row.appendChild(input);
+      row.appendChild(statement);
+      options.appendChild(row);
+    });
+    block.appendChild(options);
+    root.appendChild(block);
+  });
+}
+
+function getValues(i){
+  const vals=[];
+  for(let j=0;j<4;j++){
+    const el=document.querySelector('input[name="s'+i+'o'+j+'"]');
+    vals.push(el.value ? Number(el.value) : null);
+  }
+  return vals;
+}
+
+function isValid(vals){
+  return vals.every(v=>v!==null) && [...vals].sort().join(",")==="1,2,3,4";
+}
+
+function updateProgress(){
+  let ok=0;
+  for(let i=0;i<sections.length;i++){
+    const vals=getValues(i);
+    const valid=isValid(vals);
+    const touched=vals.some(v=>v!==null);
+    document.getElementById("block"+i).classList.toggle("invalid", touched && !valid);
+    if(valid) ok++;
+  }
+  document.getElementById("progress").textContent=ok+" / "+sections.length+" durum tamamlandı.";
+}
+
+function calculateScores(){
+  const all=[];
+  for(let i=0;i<sections.length;i++){
+    const vals=getValues(i);
+    if(!isValid(vals)){
+      document.getElementById("warning").style.display="block";
+      document.getElementById("results").style.display="none";
+      document.getElementById("placeholder").style.display="block";
+      updateProgress();
+      return;
+    }
+    all.push(vals);
+  }
+  document.getElementById("warning").style.display="none";
+  const scores={SY:0,YG:0,SK:0,AY:0};
+  all.forEach(vals=>{
+    scores.SY += vals[0];
+    scores.YG += vals[1];
+    scores.SK += vals[2];
+    scores.AY += vals[3];
+  });
+  const x = scores.AY - scores.YG;
+  const y = scores.SK - scores.SY;
+  const style = classifyByDisplayedGraph(x,y);
+  renderResults(x,y,style);
+}
+
+function classifyByDisplayedGraph(x,y){
+  if(x < 0 && y >= 0) return "Uyum Sağlayıcı";
+  if(x >= 0 && y >= 0) return "Ayırt edici";
+  if(x < 0 && y < 0) return "Dönüştürücü";
+  return "Özümleyici";
+}
+
+function renderResults(x,y,style){
+  document.getElementById("styleResult").textContent=style;
+  const list=document.getElementById("styleDefinition");
+  list.innerHTML="";
+  (styleDescriptions[style] || []).forEach(text=>{
+    const li=document.createElement("li");
+    li.textContent=text;
+    list.appendChild(li);
+  });
+  document.getElementById("placeholder").style.display="none";
+  document.getElementById("results").style.display="block";
+  drawChart(x,y,style);
+}
+
+function drawChart(x,y,style){
+  const c=document.getElementById("kolbChart");
+  const ctx=c.getContext("2d");
+  ctx.clearRect(0,0,c.width,c.height);
+  const pad=42,w=c.width,h=c.height,cx=w/2,cy=h/2;
+  const min=-36,max=36;
+  function mapX(v){return pad+(v-min)/(max-min)*(w-2*pad);}
+  function mapY(v){return h-pad-(v-min)/(max-min)*(h-2*pad);}
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle="#e5e7eb";ctx.lineWidth=1;
+  for(let t=-30;t<=30;t+=10){
+    ctx.beginPath();ctx.moveTo(mapX(t),pad);ctx.lineTo(mapX(t),h-pad);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(pad,mapY(t));ctx.lineTo(w-pad,mapY(t));ctx.stroke();
+  }
+  ctx.strokeStyle="#111827";ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.moveTo(pad,cy);ctx.lineTo(w-pad,cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,pad);ctx.lineTo(cx,h-pad);ctx.stroke();
+
+  ctx.fillStyle="#111827";ctx.font="12px Arial";
+  ctx.fillText("Uyum Sağlayıcı", pad+8, pad+18);
+  ctx.fillText("Ayırt edici", w-116, pad+18);
+  ctx.fillText("Dönüştürücü", pad+8, h-pad-8);
+  ctx.fillText("Özümleyici", w-112, h-pad-8);
+
+  const px=mapX(Math.max(min,Math.min(max,x)));
+  const py=mapY(Math.max(min,Math.min(max,y)));
+  ctx.fillStyle="#111827";
+  ctx.beginPath();ctx.arc(px,py,6,0,Math.PI*2);ctx.fill();
+}
+
+function resetForm(){
+  document.getElementById("kolbForm").reset();
+  document.getElementById("results").style.display="none";
+  document.getElementById("placeholder").style.display="block";
+  document.getElementById("warning").style.display="none";
+  document.querySelectorAll(".block").forEach(b=>b.classList.remove("invalid"));
+  updateProgress();
+}
+
+renderItems();
+updateProgress();
+</script>
+</body>
+</html>
